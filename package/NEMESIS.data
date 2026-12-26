@@ -6,7 +6,7 @@ type=service
 package-version=1.0.1
 favicon=favicon.png
 short-desc="Opens and closes your garage door as you drive home and away."
-detailed-desc="Uses the car's GPS to close your garage door when you drive away from home and open it when you come back, by calling your door service's URLs (Home Assistant, IFTTT and others). Needs internet on the head unit, such as a phone hotspot."
+detailed-desc="Uses the car's GPS to close your garage door when you drive away from home and open it when you come back, by calling your door service's URLs (Home Assistant, IFTTT and others). Requires CarPlay running for phone connection."
 changelog="First Package Store release, as Auto Garage Opener."
 depends=usb-handler@>=1.18.0
 os=any
