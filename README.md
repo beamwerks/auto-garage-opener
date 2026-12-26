@@ -11,7 +11,7 @@ settings, so where this page says "as on the watch", that is the field it means.
 It needs:
 
 - NEMESIS 1.18 or newer on the head unit. The package declares `depends=usb-handler@>=1.18.0`.
-- An internet connection on the head unit, such as your phone's hotspot over Wi-Fi.
+- CarPlay running, for the phone connection.
 - A door service you can reach from the internet, with separate open and close actions (see
   [Toggles](#toggles-read-this)).
 
