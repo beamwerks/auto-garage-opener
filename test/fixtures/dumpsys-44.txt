@@ -1,0 +1,27 @@
+Current Location Manager state:
+  Location Listeners:
+    Receiver[41c2d8a8 listener UpdateRecord[gps android(1000) Request[ACCURACY_FINE gps requested=+1s0ms fastest=+1s0ms]]]
+    Receiver[41b07c10 listener UpdateRecord[passive com.android.location.fused(1000) Request[POWER_NONE passive fastest=+0ms]]]
+  Active Records by Provider:
+    passive:
+      UpdateRecord[passive com.android.location.fused(1000) Request[POWER_NONE passive fastest=+0ms]]
+    gps:
+      UpdateRecord[gps android(1000) Request[ACCURACY_FINE gps requested=+1s0ms fastest=+1s0ms]]
+  Historical Records by Provider:
+    android: gps: Min interval 1 seconds: Max interval 1 seconds: Duration requested 54 total, 54 foreground, out of the last 54 minutes: Currently active
+  Last Known Locations:
+    passive: Location[gps 37.421998,-122.084000 acc=8 et=+2h13m42s120ms alt=12.0 vel=13.4 bear=271.5 {Bundle[mParcelledData.dataSize=96]}]
+    network: Location[network 37.422500,-122.083100 acc=30 et=+2h12m1s5ms {Bundle[mParcelledData.dataSize=212]}]
+    gps: Location[gps 37.421998,-122.084000 acc=8 et=+2h13m42s120ms alt=12.0 vel=13.4 bear=271.5 {Bundle[mParcelledData.dataSize=96]}]
+  Last Known Locations Coarse Intervals:
+    passive: Location[gps 37.420010,-122.081000 acc=6 et=+2h5m0s7ms alt=11.0 vel=0.0 bear=0.0 {Bundle[mParcelledData.dataSize=96]}]
+    network: Location[network 37.422500,-122.083100 acc=30 et=+2h2m1s5ms {Bundle[mParcelledData.dataSize=212]}]
+    gps: Location[gps 37.420010,-122.081000 acc=6 et=+2h5m0s7ms alt=11.0 vel=0.0 bear=0.0 {Bundle[mParcelledData.dataSize=96]}]
+  Geofences:
+  Mock Providers:
+  fused provider:
+    REQUEST: ProviderRequest[ON interval=+1s0ms]
+    STATUS: AVAILABLE
+  gps Internal State:
+    mFixInterval=1000
+    mEngineCapabilities=0x7 ( SCHEDULING MSB MSA )

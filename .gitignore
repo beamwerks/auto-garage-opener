@@ -1,0 +1,8 @@
+# build output
+build/
+dist/
+__pycache__/
+
+# not part of the project
+old/
+nemesis-1.18.0-update/

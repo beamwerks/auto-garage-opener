@@ -1,0 +1,191 @@
+[nemesis]
+version=1.2
+id=garage.field
+name=Auto Garage Opener
+type=service
+package-version=1.0.1
+favicon=favicon.png
+short-desc="Opens and closes your garage door as you drive home and away."
+detailed-desc="Uses the car's GPS to close your garage door when you drive away from home and open it when you come back, by calling your door service's URLs (Home Assistant, IFTTT and others). Needs internet on the head unit, such as a phone hotspot."
+changelog="First Package Store release, as Auto Garage Opener."
+depends=usb-handler@>=1.18.0
+os=any
+models=any
+postinstall=scripts/post.sh
+postuninstall=scripts/postun.sh
+
+[service.0]
+name=geofence
+kind=sh
+path=svc/geofence.sh
+uid=root
+mode=restart
+
+[service.1]
+name=gps
+kind=sh
+path=svc/gps.sh
+uid=system
+mode=restart
+
+# ---- settings: the Garmin field's, with the same keys ------------------------------------
+
+[setting.0]
+key=enabled
+type=checkbox
+title=Open and Close Automatically
+summary=Closes the door when you drive away from home and opens it when you come back.
+default=1
+
+[setting.1]
+key=status
+type=info
+title=Status
+summary=Starting.
+
+[setting.10]
+type=heading
+title=Home
+
+[setting.11]
+key=latitude
+type=text
+title=Home Latitude
+summary=In degrees, such as 40.045238. South is negative.
+hint=40.045238
+pattern=^-?[0-9]{1,2}(\.[0-9]{1,9})?$
+
+[setting.12]
+key=longitude
+type=text
+title=Home Longitude
+summary=In degrees, such as -105.092498. West is negative.
+hint=-105.092498
+pattern=^-?[0-9]{1,3}(\.[0-9]{1,9})?$
+
+[setting.13]
+key=sethome
+type=button
+title=Use the Car's Position as Home
+summary=Park at the garage door, then press Set.
+button=Set
+run=scripts/sethome.sh
+confirm=Make the car's current position your home?
+
+[setting.14]
+key=opendistance
+type=number
+title=Open Distance
+summary=Opens the door when you come this close to home.
+min=1
+max=5000
+unit=m
+hint=75
+default=75
+
+[setting.15]
+key=closedistance
+type=number
+title=Close Distance
+summary=Closes the door once you drive farther than this from home.
+min=0
+max=5000
+unit=m
+hint=10
+default=10
+
+[setting.20]
+type=heading
+title=Garage Door Service
+
+[setting.21]
+key=openurl
+type=text
+title=Open URL
+summary=Called to open the door. With an Open Body it is a POST, without one a GET.
+hint=https://example.com/garage/open
+pattern=^https?://[^ ]+$
+
+[setting.22]
+key=openbody
+type=text
+title=Open Body
+summary=Optional. Form fields such as door=1&action=open, or JSON such as {"entity_id": "cover.garage_door"}, which is sent as written.
+hint=door=1&action=open
+
+[setting.23]
+key=closeurl
+type=text
+title=Close URL
+summary=Called to close the door. With a Close Body it is a POST, without one a GET.
+hint=https://example.com/garage/close
+pattern=^https?://[^ ]+$
+
+[setting.24]
+key=closebody
+type=text
+title=Close Body
+summary=Optional. Form fields such as door=1&action=close, or JSON such as {"entity_id": "cover.garage_door"}, which is sent as written.
+hint=door=1&action=close
+
+[setting.25]
+key=username
+type=text
+title=Username for URL
+summary=Optional. Sent to both URLs with basic authentication.
+
+[setting.26]
+key=password
+type=text
+title=Password for URL
+summary=Optional. Any app on the head unit can read it.
+secret=1
+
+[setting.27]
+key=header
+type=text
+title=Extra Header
+summary=Optional. Sent to both URLs as Name: value, such as Authorization: Bearer and your token. Any app on the head unit can read it.
+hint=Authorization: Bearer abc123
+pattern=^[A-Za-z0-9!#$%&'*+.^_|~-]+:[ -~]*$
+secret=1
+
+[setting.28]
+key=header2
+type=text
+title=Second Extra Header
+summary=Optional. Another Name: value for both URLs. Content-Type: text/plain, for one, sends the body as written.
+hint=Content-Type: text/plain
+pattern=^[A-Za-z0-9!#$%&'*+.^_|~-]+:[ -~]*$
+secret=1
+show-if=header!=
+
+[setting.30]
+type=heading
+title=Try It
+
+[setting.31]
+key=test
+type=button
+title=Test GPS and Connection
+summary=Checks the GPS and that the door service's server answers. The door does not move.
+button=Test
+run=scripts/test.sh
+
+[setting.32]
+key=opennow
+type=button
+title=Open the Door Now
+summary=Calls the open URL once.
+button=Open
+run=scripts/open.sh
+confirm=Open the garage door now?
+
+[setting.33]
+key=closenow
+type=button
+title=Close the Door Now
+summary=Calls the close URL once.
+button=Close
+run=scripts/close.sh
+confirm=Close the garage door now?

@@ -1,0 +1,8 @@
+Current Location Manager state:
+  Location Listeners:
+  Active Records by Provider:
+  Historical Records by Provider:
+  Last Known Locations:
+  Last Known Locations Coarse Intervals:
+  Geofences:
+  Mock Providers:
